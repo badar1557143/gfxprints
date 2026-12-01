@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.min.css?v=20261170">
+<link rel="stylesheet" href="css/style.min.css?v=20261206">
 <style>
 /* Home page: "Why people choose", "Your Idea. Your Style. Your Print." and "From Idea to Product". Scoped under .hm- */
 .hm-wrap{ max-width: var(--container); margin: 0 auto; padding: 0 var(--space-5); }
@@ -196,18 +196,33 @@
     </div>
   </section>
 
-  <!-- TRENDING NOW -->
-  <section class="section section-border hm-type hm-type-latest" id="latest-products" aria-labelledby="hm-latest-h">
+  <!-- NEW ARRIVALS -->
+  <section class="section section-border hm-type hm-type-new" id="new-products" aria-labelledby="hm-new-h" hidden>
     <div class="container">
       <div class="section-header section-header-tight">
         <div>
-          <span class="hm-type-tag hm-type-tag-hot">New &amp; seasonal</span>
-          <h2 id="hm-latest-h">New &amp; Winter Picks</h2>
-          <p class="hm-type-sub">Fresh arrivals and cosy winter favourites, picked for the season.</p>
+          <span class="hm-type-tag hm-type-tag-hot">Just landed</span>
+          <h2 id="hm-new-h">New Arrivals</h2>
+          <p class="hm-type-sub">Fresh designs and products, just added to the store.</p>
         </div>
         <a href="shop.html" class="view-all-link">View All</a>
       </div>
-      <div class="product-grid" id="latest-grid"></div>
+      <div class="product-grid" id="new-grid"></div>
+    </div>
+  </section>
+
+  <!-- SEASON PICKS -->
+  <section class="section section-border hm-type hm-type-season" id="season-products" aria-labelledby="hm-season-h" hidden>
+    <div class="container">
+      <div class="section-header section-header-tight">
+        <div>
+          <span class="hm-type-tag hm-type-tag-season" id="season-tag">Seasonal</span>
+          <h2 id="hm-season-h">Winter Picks</h2>
+          <p class="hm-type-sub" id="season-sub">Cosy favourites, picked for the season.</p>
+        </div>
+        <a href="shop.html" class="view-all-link">View All</a>
+      </div>
+      <div class="product-grid" id="season-grid"></div>
     </div>
   </section>
 
@@ -405,10 +420,10 @@
   </div>
 </footer>
 
-<script src="js/products.min.js?v=20261170" defer></script>
-<script src="js/main.min.js?v=20261170" defer></script>
-<script src="js/ordering.min.js?v=20261115" defer></script>
-<script src="js/waterfall.min.js?v=20261140" defer></script>
-<script src="js/reviews.min.js?v=20261115" defer></script>
+<script src="js/products.min.js?v=20261204" defer></script>
+<script src="js/main.min.js?v=20261206" defer></script>
+<script src="js/ordering.min.js?v=20261204" defer></script>
+<script src="js/waterfall.min.js?v=20261204" defer></script>
+<script src="js/reviews.min.js?v=20261204" defer></script>
 </body>
 </html>

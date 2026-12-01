@@ -14,6 +14,11 @@ DESIGNS = {
     "markhor": {"art": "assets/templates/art/markhor-snowy-peaks.png", "view": "back", "colours": ["Black", "Navy", "Heather Grey", "Charcoal Grey"],
                 "box": [278, 455, 636, 846]},   # print area on the 900 x 1200 back photo: the design is fitted inside it and centred,
 }
+# Wide design shown on BOTH the front and the back photo (the product page then has Front view and Back view thumbnails).
+# "boxes" = print area on each 900 x 1200 photo; the design is fitted inside it and centred.
+DESIGNS["antarctica"] = {"art": "assets/templates/art/antarctica-better-together.png",
+                         "colours": ["Black", "Navy", "Charcoal Grey", "White"],
+                         "views": {"front": {"box": [290, 417, 616, 634]}, "back": {"box": [234, 470, 664, 757]}}}   # centred on the hoodie body (centre x about 453 front, 449 back)
 COLOURS = ["Black", "White", "Beige", "Maroon", "Navy", "Purple", "Royal Blue", "Heather Grey", "Light Pink", "Red", "Charcoal Grey"]
 CHEST_TOP = 0.35       # top of the print, as a share of photo height (below the hood opening)
 PRINT_W = 0.29         # print width as a share of photo width
@@ -26,6 +31,15 @@ def hoodie_mask(rgb):
     return ~bg
 
 def make(key, spec):
+    if isinstance(spec, dict) and "views" in spec:
+        for v, extra in spec["views"].items():
+            sub = {k: x for k, x in spec.items() if k != "views"}
+            sub.update(extra); sub["view"] = v
+            make_one(key, sub)
+        return
+    make_one(key, spec)
+
+def make_one(key, spec):
     if isinstance(spec, str): spec = {"art": spec}
     view = spec.get("view", "front")
     chest_top = 0.385 if view == "back" else CHEST_TOP

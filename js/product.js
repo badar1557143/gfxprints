@@ -102,6 +102,12 @@ function initProductPage(){
   document.getElementById("pd-cat").innerHTML = "";
   document.getElementById("pd-cat").append(p.category + " ");
   { const t = document.createElement("span"); t.className = "pc-type pc-type-" + p.productType + " pc-type-inline"; t.textContent = PRODUCT_TYPES[p.productType].label; document.getElementById("pd-cat").appendChild(t); }
+  /* New / Winter / Sale... labels (from PRODUCT_BADGES in products.js) are shown here on the product page, not on the cards */
+  if (Array.isArray(p.badges) && p.badges.length){
+    const wrap = document.createElement("span"); wrap.className = "pd-badges";
+    p.badges.forEach(b => { const s = document.createElement("span"); s.className = "pc2-badge pc2-badge-" + String(b).toLowerCase().replace(/[^a-z0-9]+/g, "-"); s.textContent = b; wrap.appendChild(s); });
+    document.getElementById("pd-cat").appendChild(wrap);
+  }
   document.getElementById("pd-title").textContent = seo.h1 || p.name;
   { const t = document.getElementById("pd-title"); let c = document.getElementById("pd-code");
     if (!c){ c = document.createElement("p"); c.id = "pd-code"; c.className = "pd-code"; t.insertAdjacentElement("afterend", c); }
@@ -629,8 +635,20 @@ function initFixedDesign(){
     if (bulk) routes.appendChild(bulk);
   }
   updatePrice();
-  // Start loading the artwork a moment after the page is shown, so it does not slow down the photos
-  setTimeout(preloadFixedArt, 400);
+  if (p.fixedDesign.lazy){
+    // Big print file: do not download it just for opening the page. Start as soon as the customer
+    // picks an option (colour, size, quantity, print side) or presses Add to Cart / Buy Now.
+    const startOnIntent = (e) => {
+      if (e.target.closest && e.target.closest(".option-block, #add-to-cart-btn, #buy-now-btn")){
+        document.removeEventListener("click", startOnIntent, true);
+        preloadFixedArt();
+      }
+    };
+    document.addEventListener("click", startOnIntent, true);
+  } else {
+    // Start loading the artwork a moment after the page is shown, so it does not slow down the photos
+    setTimeout(preloadFixedArt, 400);
+  }
 }
 
 // The artwork file is large, so it is fetched in the background as soon as the page opens and saved once.

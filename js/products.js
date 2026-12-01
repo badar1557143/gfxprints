@@ -591,7 +591,7 @@ const DESIGN_PRODUCTS = [
       targetKeyword: "Birthday photo collage mug",
       keywords: "birthday photo collage mug, polaroid photo mug, personalised birthday mug, photo mug Pakistan, birthday gift mug"
     } },
-  { id: 109, collections: [], baseId: 5, key: "nature-life", fixedArt: "assets/templates/art/nature-life-partridge-sunrise.png", fixedSides: ["front", "back"], kind: "Hoodie", name: "Nature Life Partridge Hoodie", image: "assets/products/design-nature-life-hoodie-black-front.webp",
+  { id: 109, collections: [], baseId: 5, key: "nature-life", lazyArt: true, fixedArt: "assets/templates/art/nature-life-partridge-sunrise.png", fixedSides: ["front", "back"], kind: "Hoodie", name: "Nature Life Partridge Hoodie", image: "assets/products/design-nature-life-hoodie-black-front.webp",
     seoTitle: "Nature Life Partridge Hoodie Pakistan | GfxPrints",
     seoExtra: {
       h1: "Nature Life Partridge Hoodie – Mountain Design Printed Hoodie",
@@ -617,7 +617,7 @@ const DESIGN_PRODUCTS = [
       targetKeyword: "Nature Life partridge hoodie",
       keywords: "Nature Life hoodie, partridge hoodie Pakistan, chukar hoodie, chakor hoodie, mountain design hoodie, nature printed hoodie Pakistan, ready-made printed hoodie, unisex hoodie Pakistan"
     } },
-  { id: 110, collections: [], baseId: 5, key: "markhor", imgV: 2, fixedArt: "assets/templates/art/markhor-snowy-peaks.png", fixedSides: ["back"], colors: ["Navy", "Black", "Heather Grey", "Charcoal Grey"], kind: "Hoodie", name: "Majestic Markhor Mountain Hoodie", image: "assets/products/design-markhor-hoodie-navy-back.webp",
+  { id: 110, collections: [], baseId: 5, key: "markhor", lazyArt: true, imgV: 2, fixedArt: "assets/templates/art/markhor-snowy-peaks.png", fixedSides: ["back"], colors: ["Navy", "Black", "Heather Grey", "Charcoal Grey"], kind: "Hoodie", name: "Majestic Markhor Mountain Hoodie", image: "assets/products/design-markhor-hoodie-navy-back.webp",
     seoTitle: "Majestic Markhor Mountain Hoodie Pakistan | GfxPrints",
     seoExtra: {
       h1: "Majestic Markhor Mountain Hoodie – Large Back Print Hoodie",
@@ -642,6 +642,32 @@ const DESIGN_PRODUCTS = [
       metaDescription: "Printed markhor mountain hoodie with a large back print of a spiral-horned goat and snowy peaks. Navy, Black and Grey. Made on demand by GfxPrints.",
       targetKeyword: "Markhor hoodie Pakistan",
       keywords: "markhor hoodie, markhor hoodie Pakistan, mountain goat hoodie, ibex hoodie, mountain design hoodie, back print hoodie Pakistan, ready-made printed hoodie, unisex hoodie Pakistan"
+    } },
+  { id: 111, collections: [], baseId: 5, key: "antarctica", mockupViews: ["front", "back"], lazyArt: true, colors: ["Black", "Navy", "Charcoal Grey", "White"], fixedArt: "assets/templates/art/antarctica-better-together.png", fixedSides: ["front", "back"], kind: "Hoodie", name: "Antarctica Better Together Penguin Hoodie", image: "assets/products/design-antarctica-hoodie-black-front.webp",
+    seoTitle: "Antarctica Penguin Hoodie Pakistan | GfxPrints",
+    seoExtra: {
+      h1: "Antarctica Better Together Penguin Hoodie",
+      metaTitle: "Antarctica Penguin Hoodie Pakistan | GfxPrints",
+      breadcrumbName: "Antarctica Better Together Penguin Hoodie",
+      imageAlt: "Antarctica Expedition Better Together hoodie with two penguins, icebergs and a sunset print, front view",
+      featuresHTML: "<p style=\"margin:0 0 10px;\">A ready-made hoodie with an Antarctica Expedition design: two penguins on an ice floe, with icebergs, snowy mountains, seabirds and an orange sunset, and \u201cBetter Together\u201d lettering. The design is printed as shown and cannot be changed. Want your own design instead? See the <a href=\"product.html?id=5\">custom printed hoodie</a>.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Product Features</h4><ul style=\"margin:0 0 10px;padding-left:18px;\"><li>Ready-made Antarctica Expedition penguin design</li><li>40% cotton, 60% polyester</li><li>240 GSM fabric weight</li><li>Classic unisex fit</li><li>Front pouch pocket and 3-panel hood</li><li>Matching flat drawstrings</li><li>Print on the front, the back, or both</li></ul><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Available Sizes</h4><p style=\"margin:0 0 10px;\">S, M, L, XL and XXL. Availability may vary depending on the selected color.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Available Colors</h4><p style=\"margin:0 0 10px;\">Black, Navy, Charcoal Grey and White.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Printing</h4><p style=\"margin:0 0 10px;\">Choose Front, Back, or Front + Back on this page. The price shown updates with your choice. Made on demand.</p>",
+      faq: [
+        { q: "Can I change the Antarctica design?", a: "No. This is a ready-made design and it is printed as shown. If you want your own design, use our custom printed hoodie." },
+        { q: "Where is the design printed?", a: "You choose Front, Back, or Front + Back on this page. The same design is printed on the side or sides you choose." },
+        { q: "What is the hoodie made of?", a: "40% cotton and 60% polyester at 240 GSM, with a front pouch pocket, 3-panel hood and matching flat drawstrings." },
+        { q: "Which sizes and colors can I order?", a: "Sizes S to XXL in Black, Navy, Charcoal Grey and White. Availability may vary by color." },
+        { q: "How long does it take?", a: "Every hoodie is made to order, so production takes a little extra time before it ships." },
+        { q: "Will the color match the photos exactly?", a: "Hoodies may be made from available or leftover fabric, so slight variations in color, texture or finishing can occur between batches." }
+      ]
+    },
+    info: {
+      label: "Antarctica",
+      lead: "Two penguins on an ice floe with icebergs, snowy mountains and an orange sunset, with Better Together lettering.",
+      description: "Two penguins on an ice floe with icebergs, snowy mountains, seabirds and an orange sunset, with Antarctica Expedition and Better Together lettering. A ready-made hoodie design that is printed as it is. Choose your colour, size and print side (front, back or both). Made on demand.",
+      tags: ["antarctica", "penguin", "iceberg", "better together", "winter", "outdoor", "wildlife", "hoodie"],
+      metaDescription: "Antarctica Expedition hoodie with two penguins, icebergs and a sunset. Choose colour, size and front, back or both prints. Made on demand by GfxPrints.",
+      targetKeyword: "Antarctica penguin hoodie Pakistan",
+      keywords: "Antarctica hoodie, penguin hoodie Pakistan, Antarctica Expedition hoodie, better together hoodie, iceberg design hoodie, winter printed hoodie Pakistan, ready-made printed hoodie, unisex hoodie Pakistan"
     } }
 ];
 
@@ -705,7 +731,7 @@ DESIGN_PRODUCTS.forEach(d => {
     // Fixed design: the customer cannot change it, only chooses where it is printed (front, back or both).
     // No Design Studio, no sleeves. The product page adds it to the cart with the art as the print file.
     product.customizable = false;
-    product.fixedDesign = { art: d.fixedArt, sides: d.fixedSides };
+    product.fixedDesign = { art: d.fixedArt, sides: d.fixedSides, lazy: !!d.lazyArt };
     product.sides = (base.sides || []).filter(sd => d.fixedSides.indexOf(sd.id) !== -1);
     // Some designs are sold in only a few colours (d.colors)
     if (d.colors) product.colors = d.colors.slice();
@@ -713,9 +739,10 @@ DESIGN_PRODUCTS.forEach(d => {
     product.designMockups = {};
     // A design printed on one side only (e.g. back) shows that side's photo; others show the front
     const view = d.fixedSides.length === 1 ? d.fixedSides[0] : "front";
+    const views = d.mockupViews || [view];   // mockupViews: ["front", "back"] shows both photos as Front view / Back view thumbnails
     product.colors.forEach(c => {
       const m = {};
-      m[view] = "assets/products/design-" + d.key + "-hoodie-" + c.toLowerCase().replace(/\s+/g, "-") + "-" + view + ".webp?v=" + (d.imgV || 1);
+      views.forEach(v => { m[v] = "assets/products/design-" + d.key + "-hoodie-" + c.toLowerCase().replace(/\s+/g, "-") + "-" + v + ".webp?v=" + (d.imgV || 1); });
       product.designMockups[c] = m;
     });
     const firstMock = product.designMockups[product.colors[0]][view];
@@ -1109,6 +1136,7 @@ const PRODUCT_BADGES = {
   107: ["New"],             // Pastel Birthday Photo Mug
   108: ["New"],             // Pastel Birthday Polaroid Collage Mug
   109: ["New", "Winter"],   // Nature Life Partridge Hoodie
-  110: ["New", "Winter"]    // Majestic Markhor Mountain Hoodie
+  110: ["New", "Winter"],   // Majestic Markhor Mountain Hoodie
+  111: ["New", "Winter"]    // Antarctica Better Together Penguin Hoodie
 };
 PRODUCTS.forEach(p => { if (PRODUCT_BADGES[p.id]) p.badges = PRODUCT_BADGES[p.id]; });

@@ -389,13 +389,12 @@ function productCardHTML(p){
     ? `<div class="pc2-badges" aria-label="${badges.join(", ")}">${badges.map(b => `<span class="pc2-badge pc2-badge-${String(b).toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${b}</span>`).join("")}</div>`
     : "";
   return `
-    <article class="product-card pc2 reveal${badges.length ? " is-featured" : ""}">
+    <article class="product-card pc2 reveal is-featured">
       <div class="pc2-media">
         <a class="pc2-photo" href="${gfxProductURL(p)}" aria-label="View ${p.name}">
           <img src="${gfxThumb(p.image)}" alt="${p.name}" loading="lazy" decoding="async" width="400" height="400">
         </a>
         <span class="pc2-kind pc2-kind-${p.productType}">${PRODUCT_TYPES[p.productType].short}</span>
-        ${badgesHTML}
         <button class="pc-wishlist ${isWishlisted ? "active" : ""}" data-id="${p.id}" aria-label="Add to wishlist" aria-pressed="${isWishlisted}">
           <svg viewBox="0 0 24 24" fill="${isWishlisted ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.6 4.1c2-.2 3.7.8 4.9 2.4C11.7 4.9 13.4 3.9 15.4 4.1 19 4.5 20.6 8 20 11.7 17.5 16.4 12 21 12 21z"/></svg>
         </button>
@@ -482,16 +481,34 @@ function renderHomepage(){
   // Trending Now - the top category families, shown with a "searched for"
   // signal (derived from combined product review counts as a stand-in
   // for real search analytics)
-  // New & seasonal picks: every product that has a highlight label in PRODUCT_BADGES (js/products.js),
-  // products with more labels first, then the most recently added. If nothing is labelled, show the 8 newest.
-  const latestGrid = document.getElementById("latest-grid");
-  if (latestGrid){
-    const labelled = PRODUCTS.map((p, i) => ({ p, i })).filter(x => x.p.badges && x.p.badges.length)
-      .sort((a, b) => (b.p.badges.length - a.p.badges.length) || (b.i - a.i)).map(x => x.p).slice(0, 8);
-    const picks = labelled.length ? labelled : PRODUCTS.slice(-8).reverse();
-    latestGrid.innerHTML = picks.map(productCardHTML).join("");
-    bindWishlistButtons(latestGrid);
-    observeReveal(latestGrid);
+  // New Arrivals + Season Picks are two separate sections, both driven by PRODUCT_BADGES (js/products.js).
+  // "New" label -> New Arrivals. Any other label (Winter, Summer, Eid...) -> Season Picks, titled by that label.
+  // A section with no products stays hidden. Newest products first.
+  const fillPicks = (sectionId, gridId, list) => {
+    const sec = document.getElementById(sectionId), grid = document.getElementById(gridId);
+    if (!sec || !grid) return;
+    if (!list.length){ sec.hidden = true; return; }
+    grid.innerHTML = list.map(productCardHTML).join("");
+    sec.hidden = false;
+    bindWishlistButtons(grid);
+    observeReveal(grid);
+  };
+  const badgeOf = (p, test) => (p.badges || []).filter(test);
+  const isNewBadge = b => String(b).toLowerCase() === "new";
+  const byNewest = (a, b) => b.i - a.i;
+  const indexed = PRODUCTS.map((p, i) => ({ p, i }));
+  fillPicks("new-products", "new-grid",
+    indexed.filter(x => badgeOf(x.p, isNewBadge).length).sort(byNewest).map(x => x.p).slice(0, 5));
+  const seasonal = indexed.filter(x => badgeOf(x.p, b => !isNewBadge(b)).length).sort(byNewest);
+  fillPicks("season-products", "season-grid", seasonal.map(x => x.p).slice(0, 5));
+  if (seasonal.length){
+    const counts = {};
+    seasonal.forEach(x => badgeOf(x.p, b => !isNewBadge(b)).forEach(b => { counts[b] = (counts[b] || 0) + 1; }));
+    const season = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    const h2 = document.getElementById("hm-season-h"), tag = document.getElementById("season-tag"), sub = document.getElementById("season-sub");
+    if (h2) h2.textContent = season + " Picks";
+    if (tag) tag.textContent = season + " season";
+    if (sub) sub.textContent = season.toLowerCase() === "winter" ? "Cosy winter favourites, picked for the season." : "Our " + season.toLowerCase() + " favourites, picked for the season.";
   }
 
   // Main products: the customer uploads their own design

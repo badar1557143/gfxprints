@@ -3386,7 +3386,7 @@ body.bgr-open{ overflow:hidden; }
 @media (max-width:1100px){ .dg-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:760px){ .dg-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3); } }
 .dg-card{ display:flex; flex-direction:column; background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-m); overflow:hidden; transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
-.dg-card:hover{ box-shadow:0 10px 26px rgba(21,23,27,.12); transform:translateY(-2px); border-color:var(--line-strong); }
+.dg-card:hover{ box-shadow:0 10px 26px rgba(21,23,27,.12); transform:translateY(-2px); border-color:var(--accent); }
 .dg-thumb{ display:block; width:100%; aspect-ratio:1; padding:0; border:0; background:#f4f5f7; cursor:pointer; }
 .dg-thumb > svg{ display:block; width:100%; height:100%; }
 .dg-thumb:focus-visible, .dg-go:focus-visible, .dg-prod:focus-visible{ outline:3px solid var(--cobalt); outline-offset:2px; }
@@ -3889,7 +3889,116 @@ body .hm-flow .hm-node{ background:var(--accent); border-color:var(--accent); co
 .pc2 .pc2-badge-winter{ background:#DDF0FF; color:#0B4A8F; box-shadow:0 6px 14px -8px rgba(11,74,143,.6); }
 .pc2 .pc2-badge-winter::before{ content:"\2744"; font-size:.95em; }
 @media (max-width:560px){ .pc2 .pc2-badges{ top:32px; left:6px; } .pc2 .pc2-badge{ font-size:.62rem; padding:3px 8px; } }
-.product-card.pc2.is-featured{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(255,138,31,.18), 0 22px 36px -26px rgba(11,27,63,.55); }
+/* Badges sit side by side (not stacked) so they cover less of the product photo */
+.pc2 .pc2-badges{ flex-direction:row; flex-wrap:wrap; gap:4px; max-width:calc(100% - 16px); top:40px; }
+.product-card.pc2.is-featured .pc2-badges{ top:46px; left:16px; }
+.product-card.pc2.is-featured .pc2-kind{ top:18px; left:18px; }
+.product-card.pc2.is-featured .pc-wishlist{ top:18px; right:18px; }
+@media (max-width:560px){
+  .product-card.pc2.is-featured .pc2-badges{ top:38px; left:12px; }
+  .product-card.pc2.is-featured .pc2-kind{ top:14px; left:14px; }
+  .product-card.pc2.is-featured .pc-wishlist{ top:14px; right:14px; }
+  /* button text stays on one line on phones */
+  .pc2 .pc2-cta{ white-space:nowrap; font-size:.84rem; padding-left:10px; padding-right:10px; gap:6px; }
+}
+@media (max-width:359px){ .pc2 .pc2-cta{ font-size:.78rem; } }
+/* Few products: use fewer, bigger columns instead of leaving a gap on the right */
+/* Every product card: inner padding always reserved, so the golden frame can show on hover without anything jumping */
+.product-card.pc2.is-featured{
+  border:1.5px solid transparent; border-radius:20px; background:transparent;
+  padding:12px 12px 14px; box-shadow:none;
+  transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.product-card.pc2.is-featured:hover, .product-card.pc2.is-featured:focus-within{
+  border-color:var(--accent); background:#fff; box-shadow:0 18px 32px -26px rgba(11,27,63,.5);
+}
+.product-card.pc2.is-featured .pc2-body{ padding-left:6px; padding-right:6px; }
+.product-card.pc2.is-featured .pc2-tag{ left:16px; }
+@media (max-width:560px){
+  .product-card.pc2.is-featured{ padding:8px 8px 12px; border-radius:16px; }
+  .product-card.pc2.is-featured .pc2-body{ padding-left:4px; padding-right:4px; }
+  .product-card.pc2.is-featured .pc2-tag{ left:12px; }
+}
 .hm-type-tag-hot{ background:var(--accent); color:var(--navy); }
-#latest-products{ background:linear-gradient(180deg,#FFF7EC 0%,#FFFFFF 70%); }
-@media (min-width:701px){ #latest-grid{ grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); } }
+/* New Arrivals and Season Picks: two separate home sections, fully responsive */
+#new-products, #season-products{ scroll-margin-top:80px; }
+#new-products[hidden], #season-products[hidden]{ display:none; }
+#new-products{ background:linear-gradient(180deg,#FFF7EC 0%,#FFFFFF 70%); }
+#season-products{ background:linear-gradient(180deg,#EAF5FF 0%,#FFFFFF 75%); }
+.hm-type-tag-season{ background:#0B4A8F; color:#fff; }
+#new-grid, #season-grid{ grid-template-columns:repeat(5,minmax(0,1fr)); }   /* 5 products in one row */
+@media (max-width:1100px){ #new-grid, #season-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:760px){ #new-grid, #season-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:359px){ #new-grid, #season-grid{ grid-template-columns:minmax(0,1fr); } }
+/* Header stacks on phones so the title, text and "View All" never squeeze each other */
+@media (max-width:600px){
+  #new-products .section-header, #season-products .section-header{ flex-direction:column; align-items:flex-start; gap:10px; }
+  #new-products .hm-type-sub, #season-products .hm-type-sub{ font-size:.88rem; max-width:none; }
+  #new-products .section, #season-products .section{ padding-block:36px; }
+}
+/* With only 1-2 products, keep cards a normal size instead of stretching */
+@media (min-width:761px){
+  #new-grid:has(> :nth-child(-n+2):last-child), #season-grid:has(> :nth-child(-n+2):last-child){ grid-template-columns:repeat(auto-fill,minmax(200px,260px)); }
+}
+
+
+/* ---------- Card fixes for phones (labelled cards, small photos) ---------- */
+@media (max-width:560px){
+  /* stronger selector than .btn.btn-design... so padding/size really apply; text stays on one line */
+  .pc2 .btn.pc2-cta{ white-space:nowrap; padding:11px 8px; font-size:.82rem; min-height:44px; gap:5px; }
+  .pc2 .btn.pc2-cta svg{ width:14px; height:14px; flex:none; }
+  /* small photo: the "Ready-made" chip would collide with the heart, so show only the NEW/WINTER labels, stacked */
+  .product-card.pc2.is-featured .pc2-badges{ flex-direction:column; top:12px; left:12px; gap:4px; max-width:55%; }
+  .product-card.pc2.is-featured .pc-wishlist{ top:12px; right:12px; }
+}
+@media (max-width:359px){ .pc2 .btn.pc2-cta{ font-size:.76rem; padding-left:6px; padding-right:6px; } }
+
+@media (max-width:560px){
+  .pc2 .btn-details{ white-space:nowrap; font-size:.8rem; padding:11px 6px; gap:4px; min-height:44px; justify-content:center; }
+  .pc2 .btn-details svg{ width:13px; height:13px; }
+  .pc2 .pc2-actions{ width:100%; }
+}
+
+
+/* ---------- Labels moved OFF the photo: a clean image, with one small label row in the text area ---------- */
+.pc2 .pc2-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px; min-width:0; }
+.pc2 .pc2-meta .pc2-kind{ position:static; top:auto; left:auto; display:inline-flex; align-items:center; gap:6px;
+  background:none; box-shadow:none; padding:0; font-size:.72rem; font-weight:700; color:var(--ink-soft); }
+.pc2 .pc2-meta .pc2-badges{ position:static; display:contents; max-width:none; }
+.pc2 .pc2-meta .pc2-badge{ font-size:.64rem; padding:3px 8px; box-shadow:none; }
+.product-card.pc2.is-featured .pc2-meta .pc2-kind{ display:inline-flex; }
+@media (max-width:560px){
+  .product-card.pc2.is-featured .pc2-meta .pc2-kind{ display:inline-flex; }
+  .pc2 .pc2-meta{ gap:4px; }
+  .pc2 .pc2-meta .pc2-kind{ font-size:.66rem; }
+  .pc2 .pc2-meta .pc2-badge{ font-size:.58rem; padding:2px 7px; }
+}
+/* wishlist heart stays in the photo corner; nudge it back to normal for labelled cards */
+.product-card.pc2.is-featured .pc-wishlist{ top:14px; right:14px; }
+
+/* Highlight labels on the product page (next to the category / type) */
+.pd-badges{ display:inline-flex; flex-wrap:wrap; gap:6px; margin-left:8px; vertical-align:middle; }
+.pd-badges .pc2-badge{
+  display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
+  font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; line-height:1.2;
+  background:var(--navy); color:#fff;
+}
+.pd-badges .pc2-badge-new{ background:var(--accent); color:var(--navy); }
+.pd-badges .pc2-badge-new::before{ content:"\2605"; }
+.pd-badges .pc2-badge-winter{ background:#DDF0FF; color:#0B4A8F; }
+.pd-badges .pc2-badge-winter::before{ content:"\2744"; }
+
+/* "Ready-made" / "Your design" chip: top-left of the photo on every card */
+.pc2 .pc2-media .pc2-kind{ position:absolute; top:10px; left:10px; z-index:2; }
+.product-card.pc2.is-featured .pc2-media .pc2-kind{ top:14px; left:14px; }
+@media (max-width:560px){
+  .pc2 .pc2-media .pc2-kind{ top:6px; left:6px; }
+  .product-card.pc2.is-featured .pc2-media .pc2-kind{ top:12px; left:12px; display:inline-flex; }
+}
+
+/* New / Season rows: 5 cards across on desktop, a bit tighter so they fit */
+@media (min-width:1101px){
+  #new-grid, #season-grid{ column-gap:14px; }
+  #new-grid .pc2-body, #season-grid .pc2-body{ padding-left:2px; padding-right:2px; }
+  #new-grid .pc-name, #season-grid .pc-name{ font-size:.95rem; }
+}

@@ -1099,3 +1099,16 @@ function isDarkColor(name){
   const r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b = parseInt(hex.slice(4, 6), 16);
   return (0.299 * r + 0.587 * g + 0.114 * b) < 110;
 }
+
+/* ---------- Highlight labels (home "New & Winter Picks" section + labels on product cards) ----------
+   List a product id and the labels it should wear. Use any short word: "New", "Winter", "Summer", "Eid", "Sale".
+   The home section shows every product that has a label (newest first, products with more labels first).
+   Remove an id to un-feature a product. Changing the season = change "Winter" to "Summer" below. */
+const PRODUCT_BADGES = {
+  5:   ["Winter"],          // Custom Printed Unisex Hoodie
+  107: ["New"],             // Pastel Birthday Photo Mug
+  108: ["New"],             // Pastel Birthday Polaroid Collage Mug
+  109: ["New", "Winter"],   // Nature Life Partridge Hoodie
+  110: ["New", "Winter"]    // Majestic Markhor Mountain Hoodie
+};
+PRODUCTS.forEach(p => { if (PRODUCT_BADGES[p.id]) p.badges = PRODUCT_BADGES[p.id]; });

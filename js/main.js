@@ -377,16 +377,25 @@ function productCardHTML(p){
     tagAmt = formatPrice(p.price);
     if (p.oldPrice) noteHTML = `<span>Was <s>${formatPrice(p.oldPrice)}</s></span>`;
   }
+  const detailsHref = gfxProductURL(p);
+  const detailsIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  // Only fixed-design products (the ones that used to show a plain "View" button) get "Click For Details".
+  // Every other product keeps its main action button (Customize / Upload Design) only.
   const ctaHTML = p.customizable === false
-    ? `<a href="${gfxProductURL(p)}" class="btn btn-outline btn-sm pc2-cta">View</a>`
-    : `<a href="${customizeURL(p.id)}" target="_blank" rel="noopener" class="btn btn-design btn-design-sm btn-design-noarrow pc2-cta">${PRODUCT_TYPES[p.productType].cta}</a>`;
+    ? `<div class="pc2-actions"><a href="${detailsHref}" class="btn-details btn-details-solid">Click For Details ${detailsIcon}</a></div>`
+    : `<div class="pc2-actions"><a href="${customizeURL(p.id)}" target="_blank" rel="noopener" class="btn btn-design btn-design-sm btn-design-noarrow pc2-cta">${PRODUCT_TYPES[p.productType].cta}</a></div>`;
+  const badges = Array.isArray(p.badges) ? p.badges : [];
+  const badgesHTML = badges.length
+    ? `<div class="pc2-badges" aria-label="${badges.join(", ")}">${badges.map(b => `<span class="pc2-badge pc2-badge-${String(b).toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${b}</span>`).join("")}</div>`
+    : "";
   return `
-    <article class="product-card pc2 reveal">
+    <article class="product-card pc2 reveal${badges.length ? " is-featured" : ""}">
       <div class="pc2-media">
         <a class="pc2-photo" href="${gfxProductURL(p)}" aria-label="View ${p.name}">
           <img src="${gfxThumb(p.image)}" alt="${p.name}" loading="lazy" decoding="async" width="400" height="400">
         </a>
         <span class="pc2-kind pc2-kind-${p.productType}">${PRODUCT_TYPES[p.productType].short}</span>
+        ${badgesHTML}
         <button class="pc-wishlist ${isWishlisted ? "active" : ""}" data-id="${p.id}" aria-label="Add to wishlist" aria-pressed="${isWishlisted}">
           <svg viewBox="0 0 24 24" fill="${isWishlisted ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.6 4.1c2-.2 3.7.8 4.9 2.4C11.7 4.9 13.4 3.9 15.4 4.1 19 4.5 20.6 8 20 11.7 17.5 16.4 12 21 12 21z"/></svg>
         </button>
@@ -473,19 +482,16 @@ function renderHomepage(){
   // Trending Now - the top category families, shown with a "searched for"
   // signal (derived from combined product review counts as a stand-in
   // for real search analytics)
-  const trendRow = document.getElementById("trending-row");
-  if (trendRow){
-    const byCategory = CATEGORIES.map(c => {
-      const inCat = PRODUCTS.filter(p => p.category === c.name);
-      return { ...c, image: inCat[0] ? inCat[0].image : c.image };
-    }).filter(c => PRODUCTS.some(p => p.category === c.name)).slice(0, 3);
-
-    trendRow.innerHTML = byCategory.map(c => `
-      <a href="shop.html?category=${encodeURIComponent(c.name)}" class="trend-card reveal">
-        <div class="trend-media"><img src="${gfxThumb(c.image)}" alt="${c.name}" loading="lazy" decoding="async" width="400" height="400"></div>
-        <h3>${c.name}</h3>
-        <p>Browse ${c.name}</p>
-      </a>`).join("");
+  // New & seasonal picks: every product that has a highlight label in PRODUCT_BADGES (js/products.js),
+  // products with more labels first, then the most recently added. If nothing is labelled, show the 8 newest.
+  const latestGrid = document.getElementById("latest-grid");
+  if (latestGrid){
+    const labelled = PRODUCTS.map((p, i) => ({ p, i })).filter(x => x.p.badges && x.p.badges.length)
+      .sort((a, b) => (b.p.badges.length - a.p.badges.length) || (b.i - a.i)).map(x => x.p).slice(0, 8);
+    const picks = labelled.length ? labelled : PRODUCTS.slice(-8).reverse();
+    latestGrid.innerHTML = picks.map(productCardHTML).join("");
+    bindWishlistButtons(latestGrid);
+    observeReveal(latestGrid);
   }
 
   // Main products: the customer uploads their own design
@@ -554,10 +560,13 @@ function initShopPage(){
   if (urlCategory) shopState.category = urlCategory;
   const urlType = getURLParam("type");
   if (urlType && PRODUCT_TYPES[urlType]) shopState.type = urlType;
+  const urlQuery = getURLParam("q");
+  if (urlQuery) shopState.query = urlQuery.trim().toLowerCase();
 
   const priceRange = document.getElementById("price-range");
   const priceLabel = document.getElementById("price-range-label");
   const searchInput = document.getElementById("shop-search");
+  if (searchInput && shopState.query) searchInput.value = shopState.query;
   if (searchInput && location.hash === "#shop-search") setTimeout(() => searchInput.focus(), 60);
   const catWrap = document.getElementById("category-filters");
   // "Gifts" is a catch-all category: it lists every product in the shop.
@@ -907,10 +916,80 @@ function renderShop(){
   observeReveal(grid);
 }
 
+/* ---------- Category bar under the main menu ---------- */
+/* One slim row: All Products + one button per category. Hover (desktop) or tap (phone) opens a panel
+   listing that category's products. Built from PRODUCTS, so a new product or category appears by itself. */
+function initCategoryNav(){
+  const header = document.querySelector(".site-header");
+  const inner = header && header.querySelector(".header-inner");
+  if (!inner || document.querySelector(".cat-nav") || typeof PRODUCTS === "undefined") return;
+  if (/checkout\.html$/.test(location.pathname)) return;
+  const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const names = [...new Set(PRODUCTS.map(p => p.category)),
+    ...Object.values(COL).filter(n => PRODUCTS.some(p => p.collections.includes(n)))];
+  if (!names.length) return;
+  const shopHref = c => "shop.html?category=" + encodeURIComponent(c);
+  let current = "";
+  try { current = new URLSearchParams(location.search).get("category") || ""; } catch (e) {}
+
+  const nav = document.createElement("nav");
+  nav.className = "cat-nav";
+  nav.setAttribute("aria-label", "Product categories");
+  nav.innerHTML =
+    '<div class="cat-nav-inner"><div class="cat-nav-scroll">' +
+    '<a class="cat-nav-link cat-nav-all' + (/shop\.html$/.test(location.pathname) && !current ? " current" : "") + '" href="shop.html">All Products</a>' +
+    names.map(c => '<button type="button" class="cat-nav-link' + (c === current ? " current" : "") + '" data-cat="' + esc(c) +
+      '" aria-expanded="false" aria-controls="cat-panel">' + esc(c) + '</button>').join("") +
+    '</div></div><div class="cat-panel" id="cat-panel" hidden></div>';
+  inner.insertAdjacentElement("afterend", nav);
+
+  const panel = nav.querySelector("#cat-panel");
+  const buttons = [...nav.querySelectorAll("button.cat-nav-link")];
+  const hoverOK = window.matchMedia("(hover: hover) and (min-width: 901px)");
+  let openCat = null;
+
+  function render(c){
+    const list = PRODUCTS.filter(p => productInCategory(p, c));
+    panel.innerHTML = '<div class="cat-panel-inner"><div class="cat-panel-head"><strong>' + esc(c) + '</strong>' +
+      '<a href="' + shopHref(c) + '">View all ' + list.length + ' &rarr;</a></div><div class="cat-panel-grid">' +
+      list.map(p => '<a class="cat-panel-item" href="' + esc(gfxProductURL(p)) + '">' +
+        '<img src="' + esc(p.image) + '" alt="" width="48" height="48" loading="lazy">' +
+        '<span><span class="cat-panel-name">' + esc(p.name) + '</span>' +
+        '<span class="cat-panel-price">' + formatPrice(p.price) + '</span></span></a>').join("") +
+      '</div></div>';
+  }
+  function close(){
+    openCat = null; panel.hidden = true;
+    buttons.forEach(b => { b.setAttribute("aria-expanded", "false"); b.classList.remove("open"); });
+  }
+  function open(c){
+    openCat = c; render(c); panel.hidden = false;
+    buttons.forEach(b => { const on = b.dataset.cat === c; b.setAttribute("aria-expanded", on ? "true" : "false"); b.classList.toggle("open", on); });
+  }
+  buttons.forEach(b => {
+    // Phone: tap opens/closes the panel. Desktop with a mouse: hover opens it, click goes to that category in the shop.
+    b.addEventListener("click", () => {
+      if (hoverOK.matches) { location.href = shopHref(b.dataset.cat); return; }
+      openCat === b.dataset.cat ? close() : open(b.dataset.cat);
+    });
+    b.addEventListener("mouseenter", () => { if (hoverOK.matches) open(b.dataset.cat); });
+    b.addEventListener("focus", () => { if (hoverOK.matches && b.matches(":focus-visible")) open(b.dataset.cat); });
+  });
+  nav.addEventListener("mouseleave", () => { if (hoverOK.matches) close(); });
+  nav.querySelector(".cat-nav-all").addEventListener("mouseenter", () => { if (hoverOK.matches) close(); });
+  document.addEventListener("click", e => { if (openCat && !nav.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || !openCat) return;
+    const b = buttons.find(x => x.dataset.cat === openCat);
+    close(); if (b) b.focus();
+  });
+}
+
 /* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   updateCartBadge();
   initMobileNav();
+  initCategoryNav();
   renderHomepage();
   initShopPage();
   initReveal();

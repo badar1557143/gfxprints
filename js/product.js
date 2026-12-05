@@ -641,33 +641,38 @@ function initFixedDesign(){
     const startOnIntent = (e) => {
       if (e.target.closest && e.target.closest(".option-block, #add-to-cart-btn, #buy-now-btn")){
         document.removeEventListener("click", startOnIntent, true);
-        preloadFixedArt();
+        preloadFixedArt(selectedColor);
       }
     };
     document.addEventListener("click", startOnIntent, true);
   } else {
     // Start loading the artwork a moment after the page is shown, so it does not slow down the photos
-    setTimeout(preloadFixedArt, 400);
+    setTimeout(() => preloadFixedArt(selectedColor), 400);
   }
 }
 
 // The artwork file is large, so it is fetched in the background as soon as the page opens and saved once.
 // Add to Cart then only has to wait for something that is already done.
-let fixedArtPromise = null;
-function preloadFixedArt(){
+// Some designs use a second ink for light colours (fixedDesign.artLight), so the art depends on the chosen colour.
+function fixedArtFor(p, color){
+  const f = p.fixedDesign;
+  return (f.artLight && f.lightColors.indexOf(color) !== -1) ? { url: f.artLight, key: "fixed-" + p.id + "-light" } : { url: f.art, key: "fixed-" + p.id };
+}
+const fixedArtPromises = {};
+function preloadFixedArt(color){
   const p = currentProduct;
-  if (!fixedArtPromise){
-    fixedArtPromise = fetch(p.fixedDesign.art)
+  const a = fixedArtFor(p, color || selectedColor);
+  if (!fixedArtPromises[a.key]){
+    fixedArtPromises[a.key] = fetch(a.url)
       .then(res => res.ok ? res.blob() : null)
       .then(async blob => {
         if (!blob) return null;
-        const key = "fixed-" + p.id;
-        const saved = await GfxFiles.put(key, blob);
-        return { blob: blob, key: key, saved: saved };
+        const saved = await GfxFiles.put(a.key, blob);
+        return { blob: blob, key: a.key, saved: saved };
       })
       .catch(() => null);   // e.g. site opened as plain files: the order still works without the file
   }
-  return fixedArtPromise;
+  return fixedArtPromises[a.key];
 }
 
 // Puts the item in the cart. Each printed side gets a print file entry (the same artwork).
@@ -687,7 +692,7 @@ async function handleFixedDesignAdd(buyNow){
   try {
     // The artwork becomes the print file. If the browser cannot read it, the order still goes in:
     // the design is named in the order and the print file is not attached.
-    const art = await preloadFixedArt();
+    const art = await preloadFixedArt(selectedColor);
     const sides = fixedPrintSides(p);
     const files = [];
     for (const sd of sides){

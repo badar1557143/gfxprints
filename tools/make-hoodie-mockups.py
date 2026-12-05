@@ -19,6 +19,16 @@ DESIGNS = {
 DESIGNS["antarctica"] = {"art": "assets/templates/art/antarctica-better-together.png",
                          "colours": ["Black", "Navy", "Charcoal Grey", "White"],
                          "views": {"front": {"box": [290, 417, 616, 634]}, "back": {"box": [234, 470, 664, 757]}}}   # centred on the hoodie body (centre x about 453 front, 449 back)
+# Men of Fajr: white ink on dark hoodies, black ink on light hoodies (art = dark hoodies, artLight = light hoodies).
+DESIGNS["men-of-fajr"] = {"art": "assets/templates/art/men-of-fajr-white-ink.png", "artLight": "assets/templates/art/men-of-fajr-black-ink.png",
+                          "lightColours": ["White", "Beige", "Heather Grey", "Light Pink"],
+                          "colours": ["Black", "Navy", "Charcoal Grey", "Maroon", "White", "Beige", "Heather Grey", "Light Pink"],
+                          "views": {"front": {"box": [290, 417, 616, 634]}, "back": {"box": [234, 470, 664, 757]}}}
+# Men of Fajr "Rise Before the Sun": white + gold on dark hoodies, black + gold on light hoodies.
+DESIGNS["men-of-fajr-rise"] = {"art": "assets/templates/art/men-of-fajr-rise-white-gold.png", "artLight": "assets/templates/art/men-of-fajr-rise-black-gold.png",
+                               "lightColours": ["White", "Beige", "Heather Grey", "Light Pink"],
+                               "colours": ["Black", "Navy", "Charcoal Grey", "Maroon", "White", "Beige", "Heather Grey", "Light Pink"],
+                               "views": {"front": {"box": [305, 405, 601, 690]}, "back": {"box": [250, 440, 648, 800]}}}
 COLOURS = ["Black", "White", "Beige", "Maroon", "Navy", "Purple", "Royal Blue", "Heather Grey", "Light Pink", "Red", "Charcoal Grey"]
 CHEST_TOP = 0.35       # top of the print, as a share of photo height (below the hood opening)
 PRINT_W = 0.29         # print width as a share of photo width
@@ -44,8 +54,13 @@ def make_one(key, spec):
     view = spec.get("view", "front")
     chest_top = 0.385 if view == "back" else CHEST_TOP
     print_w = 0.34 if view == "back" else PRINT_W
-    art = Image.open(os.path.join(ROOT, spec["art"])).convert("RGBA")
+    arts = {}
+    def art_for(c):
+        f = spec["artLight"] if (spec.get("artLight") and c in spec.get("lightColours", [])) else spec["art"]
+        if f not in arts: arts[f] = Image.open(os.path.join(ROOT, f)).convert("RGBA")
+        return arts[f]
     for c in spec.get("colours", COLOURS):
+        art = art_for(c)
         src = os.path.join(ROOT, "assets/products/hoodie-%s-%s.webp" % (view, slug(c)))
         base = Image.open(src).convert("RGB")
         W, H = base.size

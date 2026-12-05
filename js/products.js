@@ -668,6 +668,60 @@ const DESIGN_PRODUCTS = [
       metaDescription: "Antarctica Expedition hoodie with two penguins, icebergs and a sunset. Choose colour, size and front, back or both prints. Made on demand by GfxPrints.",
       targetKeyword: "Antarctica penguin hoodie Pakistan",
       keywords: "Antarctica hoodie, penguin hoodie Pakistan, Antarctica Expedition hoodie, better together hoodie, iceberg design hoodie, winter printed hoodie Pakistan, ready-made printed hoodie, unisex hoodie Pakistan"
+    } },
+  { id: 112, collections: [COL.islamic], baseId: 5, key: "men-of-fajr", mockupViews: ["front", "back"], lazyArt: true, colors: ["Beige", "Black", "Navy", "Charcoal Grey", "Maroon", "White", "Heather Grey", "Light Pink"], fixedArt: "assets/templates/art/men-of-fajr-white-ink.png", fixedArtLight: "assets/templates/art/men-of-fajr-black-ink.png", lightColors: ["White", "Beige", "Heather Grey", "Light Pink"], fixedSides: ["front", "back"], kind: "Hoodie", name: "Men of Fajr Hoodie", image: "assets/products/design-men-of-fajr-hoodie-beige-front.webp",
+    seoTitle: "Men of Fajr Hoodie Pakistan | Arabic Calligraphy Hoodie | GfxPrints",
+    seoExtra: {
+      h1: "Men of Fajr Hoodie – Arabic Calligraphy Printed Hoodie",
+      metaTitle: "Men of Fajr Hoodie Pakistan | Arabic Calligraphy Hoodie | GfxPrints",
+      breadcrumbName: "Men of Fajr Hoodie",
+      imageAlt: "Beige Men of Fajr hoodie with Arabic calligraphy, a rising sun and mountains print, front view",
+      featuresHTML: "<p style=\"margin:0 0 10px;\">A ready-made hoodie with Arabic calligraphy reading Rijal al-Fajr, with a rising sun, mountains and birds above it and \u201cMEN OF FAJR\u201d lettering below. The design is printed as shown and cannot be changed. White ink is used on dark hoodies and black ink on light hoodies. Want more detail, with a mosque and a golden sunrise? See the <a href=\"men-of-fajr-rise-before-the-sun-hoodie.html\">Rise Before the Sun hoodie</a>. Want your own design instead? See the <a href=\"product.html?id=5\">custom printed hoodie</a>.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Product Features</h4><ul style=\"margin:0 0 10px;padding-left:18px;\"><li>Ready-made Men of Fajr calligraphy design</li><li>White ink on dark colors, black ink on light colors</li><li>40% cotton, 60% polyester</li><li>240 GSM fabric weight</li><li>Classic unisex fit</li><li>Front pouch pocket and 3-panel hood</li><li>Matching flat drawstrings</li><li>Print on the front, the back, or both</li></ul><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Available Sizes</h4><p style=\"margin:0 0 10px;\">S, M, L, XL and XXL. Availability may vary depending on the selected color.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Available Colors</h4><p style=\"margin:0 0 10px;\">Black, Navy, Charcoal Grey, Maroon (white print) and White, Beige, Heather Grey, Light Pink (black print).</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Printing</h4><p style=\"margin:0 0 10px;\">Choose Front, Back, or Front + Back on this page. The price shown updates with your choice. Made on demand.</p>",
+      faq: [
+        { q: "Can I change the Men of Fajr design?", a: "No. This is a ready-made design and it is printed as shown. If you want your own design, use our custom printed hoodie." },
+        { q: "Which ink color is used?", a: "White ink is printed on Black, Navy, Charcoal Grey and Maroon. Black ink is printed on White, Beige, Heather Grey and Light Pink." },
+        { q: "Where is the design printed?", a: "You choose Front, Back, or Front + Back on this page. The same design is printed on the side or sides you choose." },
+        { q: "What is the hoodie made of?", a: "40% cotton and 60% polyester at 240 GSM, with a front pouch pocket, 3-panel hood and matching flat drawstrings." },
+        { q: "How long does it take?", a: "Every hoodie is made to order, so production takes a little extra time before it ships." },
+        { q: "Will the color match the photos exactly?", a: "Hoodies may be made from available or leftover fabric, so slight variations in color, texture or finishing can occur between batches." }
+      ]
+    },
+    info: {
+      label: "Men of Fajr",
+      lead: "Arabic calligraphy reading Rijal al-Fajr with a rising sun, mountains and birds, and Men of Fajr lettering.",
+      description: "Arabic calligraphy reading Rijal al-Fajr with a rising sun, mountains and birds, and Men of Fajr lettering. A ready-made hoodie design that is printed as it is, in white ink on dark hoodies and black ink on light hoodies. Choose your colour, size and print side (front, back or both). Made on demand.",
+      tags: ["men of fajr", "rijal al fajr", "arabic calligraphy", "islamic", "fajr", "sunrise", "mountain", "hoodie"],
+      metaDescription: "Men of Fajr (Rijal al-Fajr) hoodie with Arabic calligraphy, rising sun and mountains. Choose colour, size and front or back print. Made on demand in Pakistan by GfxPrints.",
+      targetKeyword: "Men of Fajr hoodie Pakistan",
+      keywords: "Men of Fajr hoodie, Men of Fajr hoodie Pakistan, Rijal al Fajr hoodie, Rijal ul Fajr hoodie, رجال الفجر, Islamic calligraphy hoodie, Muslim hoodie Pakistan, Arabic calligraphy hoodie Pakistan, Islamic hoodie Pakistan, Fajr hoodie, sunrise mountain hoodie, ready-made printed hoodie, unisex hoodie Pakistan"
+    } },
+  { id: 113, collections: [COL.islamic], baseId: 5, key: "men-of-fajr-rise", mockupViews: ["front", "back"], lazyArt: true, colors: ["Black", "Navy", "Charcoal Grey", "Maroon", "White", "Beige", "Heather Grey", "Light Pink"], fixedArt: "assets/templates/art/men-of-fajr-rise-white-gold.png", fixedArtLight: "assets/templates/art/men-of-fajr-rise-black-gold.png", lightColors: ["White", "Beige", "Heather Grey", "Light Pink"], fixedSides: ["front", "back"], kind: "Hoodie", name: "Men of Fajr Rise Before the Sun Hoodie", image: "assets/products/design-men-of-fajr-rise-hoodie-black-front.webp",
+    seoTitle: "Rijal al-Fajr Hoodie Pakistan | Rise Before the Sun | GfxPrints",
+    seoExtra: {
+      h1: "Rijal al-Fajr Hoodie – Men of Fajr Rise Before the Sun",
+      metaTitle: "Rijal al-Fajr Hoodie Pakistan | Rise Before the Sun | GfxPrints",
+      breadcrumbName: "Men of Fajr Rise Before the Sun Hoodie",
+      imageAlt: "Black Men of Fajr Rise Before the Sun hoodie with a golden sunrise, mosque, walking men and Arabic calligraphy, front view",
+      featuresHTML: "<p style=\"margin:0 0 10px;\">A ready-made hoodie for the Rijal al-Fajr (Men of Dawn) trend. Five men walk towards a mosque with a dome and two minarets under a golden rising sun, with Arabic calligraphy reading Rijal al-Fajr (رجال الفجر) and the words \u201cMEN OF FAJR\u201d and \u201cRISE BEFORE THE SUN\u201d. The design is printed as shown and cannot be changed. White and gold is printed on dark hoodies, and black and gold on light hoodies. Prefer a simpler one-colour design? See the <a href=\"men-of-fajr-hoodie.html\">Men of Fajr hoodie</a>. Want your own design? See the <a href=\"product.html?id=5\">custom printed hoodie</a>.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">About the Rijal al-Fajr trend</h4><p style=\"margin:0 0 10px;\">Rijal al-Fajr, also written Rijal ul-Fajr, Rijalul Fajr or Men of Dawn, is a grassroots trend that began in Algeria. It encourages children and young people to pray Fajr in congregation at the mosque, and it has since spread to many countries, including Pakistan. This hoodie is a GfxPrints design inspired by the trend. It is not official merchandise of any organisation or campaign.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Product Features</h4><ul style=\"margin:0 0 10px;padding-left:18px;\"><li>Ready-made Men of Fajr Rise Before the Sun design with Arabic calligraphy</li><li>White and gold ink on dark colors, black and gold ink on light colors</li><li>40% cotton, 60% polyester</li><li>240 GSM fabric weight</li><li>Classic unisex fit</li><li>Front pouch pocket and 3-panel hood</li><li>Matching flat drawstrings</li><li>Print on the front, the back, or both</li></ul><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Available Sizes</h4><p style=\"margin:0 0 10px;\">S, M, L, XL and XXL. Availability may vary depending on the selected color.</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Available Colors</h4><p style=\"margin:0 0 10px;\">Black, Navy, Charcoal Grey, Maroon (white and gold print) and White, Beige, Heather Grey, Light Pink (black and gold print).</p><h4 style=\"margin:14px 0 6px;font-size:0.95rem;color:var(--ink);\">Printing</h4><p style=\"margin:0 0 10px;\">Choose Front, Back, or Front + Back on this page. The price shown updates with your choice. Made on demand.</p>",
+      faq: [
+        { q: "What is Rijal al-Fajr (Men of Fajr)?", a: "Rijal al-Fajr, also called Men of Dawn, is a grassroots trend that began in Algeria. It encourages children and young people to pray Fajr in congregation at the mosque, and it has spread to many countries, including Pakistan." },
+        { q: "Is this official Rijal al-Fajr merchandise?", a: "No. This is a GfxPrints design inspired by the Men of Fajr trend. It is not official merchandise of any organisation or campaign." },
+        { q: "Can I change the design?", a: "No. This is a ready-made design and it is printed as shown. If you want your own design, use our custom printed hoodie." },
+        { q: "Which ink colors are used?", a: "White and gold ink is printed on Black, Navy, Charcoal Grey and Maroon. Black and gold ink is printed on White, Beige, Heather Grey and Light Pink." },
+        { q: "Where is the design printed?", a: "You choose Front, Back, or Front + Back on this page. The same design is printed on the side or sides you choose." },
+        { q: "What is the hoodie made of?", a: "40% cotton and 60% polyester at 240 GSM, with a front pouch pocket, 3-panel hood and matching flat drawstrings." },
+        { q: "How long does it take?", a: "Every hoodie is made to order, so production takes a little extra time before it ships." },
+        { q: "Will the color match the photos exactly?", a: "Hoodies may be made from available or leftover fabric, so slight variations in color, texture or finishing can occur between batches." }
+      ]
+    },
+    info: {
+      label: "Men of Fajr",
+      lead: "Five men walking to a mosque under a golden rising sun, with Arabic calligraphy and the words Men of Fajr, Rise Before the Sun.",
+      description: "A hoodie inspired by the Rijal al-Fajr (Men of Dawn) trend. Five men walk towards a mosque under a golden rising sun, with Arabic calligraphy reading Rijal al-Fajr and the words Men of Fajr, Rise Before the Sun. A ready-made design printed as it is, in white and gold on dark hoodies and black and gold on light hoodies. Choose your colour, size and print side (front, back or both). Made on demand.",
+      tags: ["rijal al fajr", "rijal ul fajr", "men of fajr", "men of dawn", "fajr", "rise before the sun", "mosque", "arabic calligraphy", "islamic", "hoodie"],
+      metaDescription: "Rijal al-Fajr (Men of Fajr) hoodie with men walking to a mosque under a golden sunrise. Front or back print, made on demand in Pakistan.",
+      targetKeyword: "Rijal al-Fajr hoodie Pakistan",
+      keywords: "Rijal al Fajr hoodie, Rijal ul Fajr hoodie, Rijalul Fajr hoodie, Men of Fajr hoodie, Men of Fajar hoodie, Men of Dawn hoodie, Rise Before the Sun hoodie, رجال الفجر, رجال الفجر ہوڈی, Fajr prayer hoodie, Islamic hoodie Pakistan, mosque design hoodie, Arabic calligraphy hoodie Pakistan, ready-made printed hoodie, unisex hoodie Pakistan"
     } }
 ];
 
@@ -731,7 +785,7 @@ DESIGN_PRODUCTS.forEach(d => {
     // Fixed design: the customer cannot change it, only chooses where it is printed (front, back or both).
     // No Design Studio, no sleeves. The product page adds it to the cart with the art as the print file.
     product.customizable = false;
-    product.fixedDesign = { art: d.fixedArt, sides: d.fixedSides, lazy: !!d.lazyArt };
+    product.fixedDesign = { art: d.fixedArt, artLight: d.fixedArtLight || null, lightColors: d.lightColors || [], sides: d.fixedSides, lazy: !!d.lazyArt };
     product.sides = (base.sides || []).filter(sd => d.fixedSides.indexOf(sd.id) !== -1);
     // Some designs are sold in only a few colours (d.colors)
     if (d.colors) product.colors = d.colors.slice();
@@ -1137,6 +1191,8 @@ const PRODUCT_BADGES = {
   108: ["New"],             // Pastel Birthday Polaroid Collage Mug
   109: ["New", "Winter"],   // Nature Life Partridge Hoodie
   110: ["New", "Winter"],   // Majestic Markhor Mountain Hoodie
-  111: ["New", "Winter"]    // Antarctica Better Together Penguin Hoodie
+  111: ["New", "Winter"],   // Antarctica Better Together Penguin Hoodie
+  112: ["New", "Winter"],   // Men of Fajr Hoodie
+  113: ["New", "Winter"]    // Men of Fajr Rise Before the Sun Hoodie
 };
 PRODUCTS.forEach(p => { if (PRODUCT_BADGES[p.id]) p.badges = PRODUCT_BADGES[p.id]; });
